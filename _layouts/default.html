@@ -4,7 +4,7 @@ layout: compress
 <!DOCTYPE html>
 <html lang="{{ page.lang | default: site.lang | default: 'en' }}">
 {% include head.html %}
-<body class="{% if page.layout == 'post' %}article-page{% else %}editorial-page{% endif %}">
+<body class="{% if page.layout == 'post' %}article-page{% else %}editorial-page{% endif %}{% if page.url == '/' and page.layout == 'home' %} home-page{% endif %}">
     <a class="skip-link" href="#main-content">Skip to content</a>
     <div class="article-wrap">
         {% include site-header.html %}

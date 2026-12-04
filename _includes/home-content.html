@@ -1,0 +1,111 @@
+<section class="home-hero" aria-labelledby="home-heading">
+    <div>
+        <h1 id="home-heading">Java, from the <em>inside out.</em></h1>
+        <p>I’m Bazlur Rahman, a Java Champion and O’Reilly author. I write about concurrency, the JVM, and building AI applications with Java.</p>
+    </div>
+    <img class="home-portrait" src="{{ '/images/author_photo-small.webp' | relative_url }}"
+         srcset="{{ '/images/author_photo-small.webp' | relative_url }} 400w, {{ '/images/author_photo-medium.webp' | relative_url }} 800w"
+         sizes="(max-width: 540px) calc(100vw - 36px), 276px"
+         alt="Bazlur Rahman speaking at ConFoo" width="400" height="266">
+</section>
+
+<a class="home-book" href="{{ '/books/' | relative_url }}">
+    <img src="{{ '/assets/img/book-cover-small.jpg' | relative_url }}" alt="" width="183" height="240">
+    <span class="home-book-copy">
+        <strong>Modern Concurrency in Java</strong>
+        <small>O’Reilly Media · Virtual threads, structured concurrency, and scoped values</small>
+    </span>
+    <span class="home-section-link">Explore books <span aria-hidden="true">→</span></span>
+</a>
+
+<section class="home-section" aria-labelledby="home-writing-heading">
+    <div class="home-section-head">
+        <h2 id="home-writing-heading">Latest writing</h2>
+        <a class="home-section-link" href="{{ '/archive/' | relative_url }}">All articles <span aria-hidden="true">→</span></a>
+    </div>
+    {% for post in site.posts limit: 4 %}
+    {% assign published = post.date_published | default: post.date %}
+    {% assign topic = post.categories | first %}
+    {% assign summary = post.description | default: post.excerpt | markdownify | strip_html | normalize_whitespace | truncatewords: 38 %}
+    {% assign thumbnail = post.featured_image %}
+    {% if thumbnail %}
+        {% assign extension = thumbnail | split: '.' | last | prepend: '.' %}
+        {% assign small_image_path = thumbnail | remove: extension | append: '-small.webp' %}
+        {% assign small_image = site.static_files | where: 'path', small_image_path | first %}
+        {% assign thumbnail = small_image.path | default: thumbnail %}
+    {% endif %}
+    <article class="home-story{% unless thumbnail %} home-story-text{% endunless %}">
+        {% if thumbnail %}
+        <img class="home-story-image" src="{{ thumbnail | relative_url }}" alt="" width="184" height="110" loading="lazy" decoding="async">
+        {% endif %}
+        <div class="home-story-copy">
+            <p class="home-meta"><time datetime="{{ published | date_to_xmlschema }}">{{ published | date: '%b %-d, %Y' }}</time> <span aria-hidden="true">·</span> {% include reading-time.html post=post %}{% if topic %} <span aria-hidden="true">·</span> {{ topic | escape }}{% endif %}</p>
+            <h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
+            {% if summary != '' %}<p class="home-story-summary">{{ summary | escape_once }}</p>{% endif %}
+        </div>
+    </article>
+    {% endfor %}
+</section>
+
+{% assign today = site.time | date: '%Y-%m-%d' %}
+{% assign this_year = site.time | date: '%Y' %}
+{% assign upcoming_talks = '' | split: ',' %}
+{% assign recent_talks = '' | split: ',' %}
+{% for talk in site.data.speaking %}
+    {% assign event_date = talk.eventDate | default: talk.date | append: '' %}
+    {% if talk.isUpcoming and event_date >= today or talk.isUpcoming and event_date == this_year %}
+        {% assign upcoming_talks = upcoming_talks | push: talk %}
+    {% else %}
+        {% assign recent_talks = recent_talks | push: talk %}
+    {% endif %}
+{% endfor %}
+{% include sort-talks.html talks=upcoming_talks %}
+{% assign featured_upcoming = sorted_talks | slice: 0, 2 %}
+{% assign recent_limit = 3 | minus: featured_upcoming.size %}
+{% include sort-talks.html talks=recent_talks descending=true %}
+{% assign featured_recent = sorted_talks | slice: 0, recent_limit %}
+<section class="home-section" aria-labelledby="home-talks-heading">
+    <div class="home-section-head">
+        <h2 id="home-talks-heading">Talks</h2>
+        <a class="home-section-link" href="{{ '/conference/' | relative_url }}">All talks <span aria-hidden="true">→</span></a>
+    </div>
+    {% include home-talks.html talks=featured_upcoming upcoming=true %}
+    {% include home-talks.html talks=featured_recent %}
+</section>
+
+{% if site.data.interviews.size > 0 %}
+<section class="home-section" aria-labelledby="home-interviews-heading">
+    <div class="home-section-head">
+        <h2 id="home-interviews-heading">Interviews</h2>
+        <a class="home-section-link" href="{{ '/interviews/' | relative_url }}">All interviews <span aria-hidden="true">→</span></a>
+    </div>
+    <ul class="home-interviews">
+        {% for interview in site.data.interviews limit: 3 %}
+        <li>
+            <p class="home-meta">{{ interview.meta | escape }}</p>
+            <h3><a href="https://www.youtube.com/watch?v={{ interview.youtube | escape }}">{{ interview.title | escape }}</a></h3>
+        </li>
+        {% endfor %}
+    </ul>
+</section>
+{% endif %}
+
+<section class="home-newsletter newsletter" aria-labelledby="home-newsletter-heading">
+    <div>
+        <h2 id="home-newsletter-heading">The Coding Café</h2>
+        <p>My newsletter on modern Java, concurrency, and building AI-powered systems.</p>
+        <a class="home-section-link" href="https://bazlur.substack.com/">Read the newsletter <span aria-hidden="true">→</span></a>
+    </div>
+    <form action="https://bazlur.substack.com/subscribe" method="get">
+        <label class="visually-hidden" for="newsletter-email">Email address</label>
+        <input id="newsletter-email" type="email" name="email" placeholder="Email address" autocomplete="email" required>
+        <button type="submit">Subscribe <span aria-hidden="true">→</span></button>
+    </form>
+    {% if site.data.substack.size > 0 %}
+    <ul class="home-newsletter-issues" aria-label="Recent newsletter issues">
+        {% for issue in site.data.substack limit: 3 %}
+        <li><a href="{{ issue.url | escape }}">{{ issue.title | escape }}</a></li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+</section>

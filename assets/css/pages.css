@@ -102,7 +102,7 @@ input:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
 .page-prose code { font: .78em var(--mono); }
 .about-page { padding: 88px 0 24px; }
 .about-photo { margin: 0 0 48px; }
-.about-photo img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.about-photo img { display: block; width: 100%; height: auto; }
 .about-photo figcaption { margin-top: 12px; color: var(--ink3); font: 12px/1.6 var(--mono); }
 .about-page .page-head { margin-bottom: 28px; }
 .about-page .page-prose { margin-bottom: 48px; }

@@ -6,8 +6,11 @@ description: "About A N M Bazlur Rahman, Java Champion, Oracle ACE Pro, O'Reilly
 ---
 <article class="about-page">
     <figure class="about-photo">
-        <img src="{{ '/images/author_photo-large.webp' | relative_url }}" alt="A N M Bazlur Rahman speaking on stage at ConFoo in Montreal" width="680" height="453" fetchpriority="high">
-        <figcaption>Speaking at ConFoo, Montreal, 2026</figcaption>
+        <img src="{{ '/images/about-conference-audience-small.webp' | relative_url }}"
+             srcset="{{ '/images/about-conference-audience-small.webp' | relative_url }} 720w, {{ '/images/about-conference-audience.webp' | relative_url }} 1440w"
+             sizes="(max-width: 728px) calc(100vw - 48px), 680px"
+             alt="Bazlur Rahman wearing a headset microphone with the conference audience behind him" width="1440" height="752" fetchpriority="high">
+        <figcaption>A view from the stage</figcaption>
     </figure>
     <header class="page-head"><h1>About</h1></header>
     <div class="page-prose">

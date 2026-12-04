@@ -1,0 +1,13 @@
+{% for talk in include.talks %}
+{% assign recording = talk.links | where: 'type', 'video' | first %}
+{% assign destination = talk.eventUrl | default: recording.url %}
+<article class="home-talk">
+    <div>
+        <p class="home-meta">{% if include.upcoming %}<strong>Upcoming</strong> <span aria-hidden="true">·</span> {% endif %}{% if talk.eventDate %}<time datetime="{{ talk.eventDate | escape }}">{{ talk.eventDate | date: '%b %-d, %Y' }}</time>{% else %}{{ talk.date | escape }}{% endif %} <span aria-hidden="true">·</span> {{ talk.name | escape }}{% if talk.location %} <span aria-hidden="true">·</span> {{ talk.location | escape }}{% endif %}</p>
+        <h3>{% if destination %}<a href="{{ destination | escape }}">{{ talk.talkTitle | default: talk.name | escape }}</a>{% else %}{{ talk.talkTitle | default: talk.name | escape }}{% endif %}</h3>
+    </div>
+    {% if recording and recording.url != destination %}
+    <a class="home-section-link" href="{{ recording.url | escape }}" aria-label="Watch recording of {{ talk.talkTitle | default: talk.name | escape }} at {{ talk.name | escape }}">Watch recording <span aria-hidden="true">→</span></a>
+    {% endif %}
+</article>
+{% endfor %}
