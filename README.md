@@ -44,6 +44,11 @@ Accessible through:  [https://bazlur.com/rokon12/](https://bazlur.com/rokon12/)
 ## <u>[InfoQ](https://www.infoq.com/profile/A-N-M-Bazlur-Rahman/)</u>
 
 
+### JEP 546 Lets ZGC Size Its Own Heap in JDK 28, Behind an Opt-In Flag (2026-12-07)
+JEP 546 adds opt-in adaptive heap sizing to ZGC in JDK 28. With -XX:+ZAdaptiveHeapSizing, the collector sizes the heap itself within nearly all of physical memory, tunable via -XX:ZGCIntensity. It supplies the 2 MB initial heap behind JEP 545's startup gains....
+[Read further^](https://www.infoq.com//news/2026/12/jep-546-jdk-28)
+
+
 ### JEP 545 Moves ZGC Memory Preparation off the Startup Path in JDK 28 (2026-11-23)
 JEP 545, Faster Startup and Warmup with ZGC, has been integrated into JDK 28, moving heap memory preparation onto concurrent worker threads. ZGC now pre-touches memory as it expands and upgrades small pages to large ones on Linux 6.1 and later, but the 2 MB initial heap behind the JEP's 38% startup and 90% warmup gains requires the adaptive heap sizing flag from JEP 546, which is off by default....
 [Read further^](https://www.infoq.com//news/2026/11/jep-545-jdk-28)
@@ -89,11 +94,6 @@ JEP 500 prepares the Java ecosystem for final field integrity in JDK 26, restric
 [Read further^](https://www.infoq.com//news/2025/12/jdk26-final-fields-reflection)
 
 
-### JEP 526 Simplifies Deferred Initialization ahead of JDK 26 (2025-12-02)
-JEP 526 introduces Lazy Constants for JDK 26, enhancing developer ergonomics and performance. This feature replaces the earlier Stable Values, simplifying initialization while ensuring thread safety and immutability. With utilities for lazy lists and maps, it promotes efficient resource management, reducing startup costs. Feedback is welcomed to refine this API ahead of a potential future release....
-[Read further^](https://www.infoq.com//news/2025/12/jep526-lazy-constants)
-
-
 ## <u>[Foojay.io](https://foojay.io/)</u>
 
 
@@ -107,4 +107,4 @@ JEP 526 introduces Lazy Constants for JDK 26, enhancing developer ergonomics and
   <img align="center" src="https://github-readme-stats.vercel.app/api?username=rokon12&show_icons=true&include_all_commits=true&title_color=2aa889&text_color=99d1ce&icon_color=2bbc8a&bg_color=0c1014&" alt="Chandra's Technologies on GitHub" width="400"/></a>
 
 
-*This page was last updated on Mon, 7 Dec 2026 10:33:30 GMT*
+*This page was last updated on Tue, 8 Dec 2026 12:24:10 GMT*
