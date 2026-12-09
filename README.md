@@ -44,7 +44,7 @@ Accessible through:  [https://bazlur.com/rokon12/](https://bazlur.com/rokon12/)
 ## <u>[InfoQ](https://www.infoq.com/profile/A-N-M-Bazlur-Rahman/)</u>
 
 
-### JEP 546 Lets ZGC Size Its Own Heap in JDK 28, Behind an Opt-In Flag (2026-12-07)
+### JEP 546 Lets ZGC Size its Own Heap in JDK 28, behind an Opt-In Flag (2026-12-07)
 JEP 546 adds opt-in adaptive heap sizing to ZGC in JDK 28. With -XX:+ZAdaptiveHeapSizing, the collector sizes the heap itself within nearly all of physical memory, tunable via -XX:ZGCIntensity. It supplies the 2 MB initial heap behind JEP 545's startup gains....
 [Read further^](https://www.infoq.com//news/2026/12/jep-546-jdk-28)
 
@@ -107,4 +107,4 @@ JEP 500 prepares the Java ecosystem for final field integrity in JDK 26, restric
   <img align="center" src="https://github-readme-stats.vercel.app/api?username=rokon12&show_icons=true&include_all_commits=true&title_color=2aa889&text_color=99d1ce&icon_color=2bbc8a&bg_color=0c1014&" alt="Chandra's Technologies on GitHub" width="400"/></a>
 
 
-*This page was last updated on Tue, 8 Dec 2026 12:24:10 GMT*
+*This page was last updated on Wed, 9 Dec 2026 13:42:12 GMT*
